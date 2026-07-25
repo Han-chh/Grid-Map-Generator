@@ -1,79 +1,34 @@
 # Grid Map Generator
 
-## Description
+A small Java Swing component that creates a reusable two-dimensional grid of independent map cells.
 
-Grid Map Generator is a lightweight Java application built with Swing for generating customizable grid-based maps.  
-Each grid cell is represented by a `MapGrid` object, which extends `JLabel`, allowing flexible rendering and interaction.
+[中文说明](README_zh.md)
 
-In the current version, the program creates a static main window (`Window.Win`) containing two panels:
+## Overview
 
-- `Window.Map_panel`: displays the generated grid map  
-- `Window.infoboard`: displays control components and information  
+Grid Map Generator demonstrates how a game or simulation can construct a map from reusable `MapGrid` objects. The current launcher generates a fixed 20×30 grid with 20×20-pixel cells and leaves each cell available for later state or interaction.
 
-A single button (`Win.start`) is provided to trigger map generation.
+## Demo
 
----
+![The running Swing application showing its generated 20 by 30 grid](assets/screenshots/grid-map-generated.png)
 
-## Customization
-
-This generator does not provide a graphical input interface, as it is designed to be embedded into other applications or used as a backend component.
-
-### Core Map Generation Method
-
-```java
-public static MapGrid[][] generate(
-    JPanel mapPanel,
-    int rows,
-    int columns,
-    int cellSizeX,
-    int cellSizeY
-)
-```
-
-Detailed explanations of the parameters and return value can be found in the source code comments.
-
-> If the generated map is not displayed correctly, try resizing the main application window.
-
----
+The screenshot shows the actual generated structure. Motion is intentionally omitted because the current UI performs a single generation action.
 
 ## Features
 
-- Generate grid maps with customizable dimensions  
-- Each tile represented as an independent object  
-- Interactive map rendering  
-- Swing-based graphical user interface  
-- Designed for easy integration into other Java programs  
-
----
-
-## Requirements
-
-- Java Development Kit (JDK) 8 or higher
-- The jar package is packaged with Java 25.
+- Two-dimensional `MapGrid` object array
+- Independently addressable Swing cells
+- Reusable generation method
+- Simple desktop launcher
 
 ## Run
+
+The committed JAR was verified with Java 25:
 
 ```bash
 java -jar Grid-Map-Generator.jar
 ```
 
-## Usage
+## Current scope
 
-1. Launch the application  
-2. Click the **Start** button  
-3. A new grid map will be generated and displayed in the window  
-
----
-
-## Project Structure
-
-- `src/MapGenerator/Game.java` – Application entry point  
-- `src/MapGenerator/Window.java` – Main window and UI layout  
-- `src/MapGenerator/MapGrid.java` – Grid cell component  
-- `bin/` – Compiled class files  
-
----
-
-## Contributing
-
-Contributions, suggestions, and improvements are welcome!
+The launcher currently hard-codes 20 rows, 30 columns, and 20×20 cell dimensions. Customization is available through code, not exposed as runtime controls in the current UI.
